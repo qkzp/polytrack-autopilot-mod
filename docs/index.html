@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PolyTrack Autopilot Mod</title>
+<meta name="description" content="A PolyTrack desktop mod: autopilot that follows the #1 run, learn mode, live gap to #1, checkpoint splits, slow motion and rebindable hotkeys.">
+<style>
+  :root{--bg:#0f1218;--panel:#171c25;--line:#263041;--text:#e8edf5;--muted:#9aa6b8;--accent:#4fd1a5;--warn:#f2b84b}
+  @media (prefers-color-scheme:light){:root{--bg:#f6f8fb;--panel:#fff;--line:#dde3ec;--text:#141a23;--muted:#5b6778;--accent:#0f9f74;--warn:#a86b00}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:860px;margin:0 auto;padding:56px 22px 80px}
+  h1{font-size:clamp(32px,6vw,48px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+  h2{font-size:24px;margin:48px 0 14px}
+  p.lead{font-size:20px;color:var(--muted);margin:0 0 26px;max-width:640px}
+  a{color:var(--accent)}
+  .btn{display:inline-block;background:var(--accent);color:#06140f;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:8px;margin:0 10px 10px 0}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+  tr:first-child td{border-top:0}
+  kbd{font:14px ui-monospace,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 7px;white-space:nowrap}
+  ol{padding-left:22px}ol li{margin:6px 0}
+  code{font:15px ui-monospace,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+  .note{border-left:3px solid var(--warn);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;color:var(--muted)}
+  .note b{color:var(--text)}
+  footer{margin-top:60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <h1>PolyTrack Autopilot Mod</h1>
+  <p class="lead">A small mod for the PolyTrack desktop game. Let the #1 run drive your car, and keep your own leaderboard of your best times.</p>
+  <a class="btn" href="https://github.com/qkzp/polytrack-autopilot-mod/archive/refs/heads/main.zip">Download</a>
+  <a class="btn ghost" href="https://github.com/qkzp/polytrack-autopilot-mod">View on GitHub</a>
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>Autopilot</h3><p>Drives your car with the #1 verified run's exact inputs. PolyTrack's physics is deterministic, so it finishes with their time.</p></div>
+    <div class="card"><h3>Your own leaderboard</h3><p>Your top 10 times on every track, saved on your computer. Starts empty, and you can wipe it any time.</p></div>
+  </div>
+
+  <h2>Hotkeys</h2>
+  <table>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd>+<kbd>P</kbd></td><td>Autopilot on/off. Turn it on, then press a drive key to start.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd>+<kbd>L</kbd></td><td>Your leaderboard for the current track, with buttons to wipe one track or all tracks</td></tr>
+  </table>
+
+  <h2>Install (Windows)</h2>
+  <ol>
+    <li>Install <a href="https://nodejs.org">Node.js</a> if you don't have it.</li>
+    <li>Download this mod and unzip it. Rename the folder to <code>autopilot-mod</code> and put it inside your PolyTrack folder, next to <code>PolyTrack.exe</code>.</li>
+    <li>Close PolyTrack, then double-click <code>autopilot-mod\repatch.cmd</code>.</li>
+    <li>Start PolyTrack and start a race.</li>
+  </ol>
+  <p>After a game update, run <code>repatch.cmd</code> again. If the update changed code the mod depends on, it stops and leaves the game untouched. To remove the mod, run <code>uninstall.cmd</code>.</p>
+
+  <h2>Fair play</h2>
+  <p class="note"><b>Autopilot runs never reach any leaderboard.</b> If the autopilot was on at any point in a run, the run is not uploaded, not saved as your record, and not added to your own leaderboard. The mod reads the public top run; it never submits anything on your behalf.</p>
+
+  <footer>
+    Unofficial fan mod, not affiliated with Kodub. Built for PolyTrack desktop v0.6.3. The mod contains no game files; you need your own copy of PolyTrack.
+  </footer>
+</main>
+</body>
+</html>
